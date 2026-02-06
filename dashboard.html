@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mucces Management Consulting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="success_management_consulting_logo.jpeg" type="image/jpeg">
+</head>
+<body class="dashboard-page">
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <img src="success_management_consulting_logo.jpeg" alt="Mucces Logo">
+        <h3>Mucces Management Consulting</h3>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="showSection('overview')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Vue d'ensemble</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('profile')">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Profil</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('projects')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Projets</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('analytics')">
+            <span class="nav-icon">📈</span>
+            <span class="nav-text">Analytiques</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('team')">
+            <span class="nav-icon">👥</span>
+            <span class="nav-text">Équipe</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('settings')">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">Paramètres</span>
+        </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+        <button onclick="logout()" class="btn-logout">
+            <span>🚪</span> Déconnexion
+        </button>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="dashboard-main">
+    <!-- Top Bar -->
+    <header class="dashboard-header">
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher...">
+            <span>🔍</span>
+        </div>
+        
+        <div class="header-actions">
+            <button class="icon-btn">🔔 <span class="badge">3</span></button>
+            <button class="icon-btn">💬</button>
+            <div class="user-profile">
+                <div class="avatar" id="headerAvatar">U</div>
+                <span id="headerName">Utilisateur</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <div class="dashboard-content">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section active">
+            <div class="welcome-banner">
+                <h1>Bienvenue, <span id="welcomeName" class="gradient-text">Utilisateur</span> ! 👋</h1>
+                <p>Voici un aperçu de votre activité aujourd'hui</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card purple">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Projets actifs</h3>
+                        <p class="stat-number">12</p>
+                        <span class="stat-change positive">+2 ce mois</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card blue">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>Tâches complétées</h3>
+                        <p class="stat-number">87</p>
+                        <span class="stat-change positive">+15%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card green">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <h3>Objectifs atteints</h3>
+                        <p class="stat-number">94%</p>
+                        <span class="stat-change positive">+8%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card orange">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <h3>Heures travaillées</h3>
+                        <p class="stat-number">156h</p>
+                        <span class="stat-change">Ce mois</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3>Performance mensuelle</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="performanceChart"></canvas>
+                        <div class="chart-mock">
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 75%"></div>
+                            <div class="bar" style="height: 55%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Activité récente</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">✅</span>
+                            <div class="activity-details">
+                                <p>Projet "Stratégie 2026" complété</p>
+                                <span>Il y a 2 heures</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">📝</span>
+                            <div class="activity-details">
+                                <p>Nouveau rapport créé</p>
+                                <span>Il y a 5 heures</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">👥</span>
+                            <div class="activity-details">
+                                <p>Réunion d'équipe planifiée</p>
+                                <span>Hier à 14:30</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">🎯</span>
+                            <div class="activity-details">
+                                <p>Objectif trimestriel atteint</p>
+                                <span>Hier à 10:15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-section">
+                <h3>Actions rapides</h3>
+                <div class="action-cards">
+                    <button class="action-card">
+                        <span class="action-icon">➕</span>
+                        <span>Nouveau projet</span>
+                    </button>
+                    <button class="action-card">
+                        <span class="action-icon">📊</span>
+                        <span>Voir les rapports</span>
+                    </button>
+                    <button class="action-card">
+                        <span class="action-icon">👥</span>
+                        <span>Gérer l'équipe</span>
+                    </button>
+                    <button class="action-card">
+                        <span class="action-icon">📅</span>
+                        <span>Planifier réunion</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <h2 class="section-title">Mon Profil</h2>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header-card">
+                        <div class="profile-avatar-large" id="profileAvatar">U</div>
+                        <div class="profile-info">
+                            <h2 id="profileDisplayName">Utilisateur</h2>
+                            <p class="profile-role">Consultant Senior</p>
+                            <span class="status-badge active">Actif</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-row">
+                            <span class="detail-label">📧 Email</span>
+                            <span id="profileEmail" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">👤 Nom complet</span>
+                            <span id="profileName" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">📅 Membre depuis</span>
+                            <span id="memberSince" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">🏢 Département</span>
+                            <span class="detail-value">Conseil Stratégique</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full">Modifier le profil</button>
+                </div>
+                
+                <div class="profile-stats">
+                    <h3>Statistiques</h3>
+                    <div class="stats-list">
+                        <div class="stat-item-profile">
+                            <span>Projets réalisés</span>
+                            <strong>28</strong>
+                        </div>
+                        <div class="stat-item-profile">
+                            <span>Taux de réussite</span>
+                            <strong>96%</strong>
+                        </div>
+                        <div class="stat-item-profile">
+                            <span>Heures facturées</span>
+                            <strong>1,240h</strong>
+                        </div>
+                        <div class="stat-item-profile">
+                            <span>Satisfaction client</span>
+                            <strong>4.8/5</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title">Mes Projets</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-status in-progress">En cours</div>
+                    <h3>Transformation Digitale - TechCorp</h3>
+                    <p>Modernisation des processus et migration cloud</p>
+                    <div class="project-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <span>65%</span>
+                    </div>
+                    <div class="project-meta">
+                        <span>⏰ Échéance: 15 Mars 2026</span>
+                        <span>👥 4 membres</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-status completed">Terminé</div>
+                    <h3>Stratégie Marketing - InnoPlus</h3>
+                    <p>Plan marketing digital et repositionnement de marque</p>
+                    <div class="project-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                        <span>100%</span>
+                    </div>
+                    <div class="project-meta">
+                        <span>✅ Complété le 28 Jan</span>
+                        <span>👥 3 membres</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-status pending">Planifié</div>
+                    <h3>Optimisation RH - GlobalCo</h3>
+                    <p>Restructuration organisationnelle et formation</p>
+                    <div class="project-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%"></div>
+                        </div>
+                        <span>15%</span>
+                    </div>
+                    <div class="project-meta">
+                        <span>⏰ Début: 20 Fév 2026</span>
+                        <span>👥 6 membres</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <h2 class="section-title">Analytiques & Rapports</h2>
+            <p class="section-subtitle">Cette fonctionnalité sera bientôt disponible</p>
+            
+            <div class="coming-soon">
+                <span class="coming-soon-icon">📊</span>
+                <p>Tableaux de bord analytiques en développement</p>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <h2 class="section-title">Mon Équipe</h2>
+            <p class="section-subtitle">Cette fonctionnalité sera bientôt disponible</p>
+            
+            <div class="coming-soon">
+                <span class="coming-soon-icon">👥</span>
+                <p>Gestion d'équipe en développement</p>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <h2 class="section-title">Paramètres</h2>
+            
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h3>Préférences</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Notifications par email</span>
+                            <p>Recevoir les notifications importantes</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Mode sombre</span>
+                            <p>Interface en thème sombre</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Rapports hebdomadaires</span>
+                            <p>Recevoir un résumé chaque semaine</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Sécurité</h3>
+                    
+                    <button class="settings-btn">
+                        🔐 Changer le mot de passe
+                    </button>
+                    <button class="settings-btn">
+                        🔒 Activer l'authentification à deux facteurs
+                    </button>
+                    <button class="settings-btn">
+                        📱 Gérer les appareils connectés
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        loadUser();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte - Mucces Management Consulting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="success_management_consulting_logo.jpeg" type="image/jpeg">
+</head>
+<body class="auth-page">
+
+<!-- Back to home link -->
+<div class="back-to-home">
+    <a href="index.html">← Retour à l'accueil</a>
+</div>
+
+<div class="auth-container">
+    <img src="success_management_consulting_logo.jpeg" alt="Mucces Logo" class="logo">
+
+    <h2>Créer un compte</h2>
+    <p class="auth-subtitle">Rejoignez Mucces dès aujourd'hui</p>
+
+    <form onsubmit="register(event)">
+        <div class="form-group">
+            <input type="text" id="registerName" placeholder="Nom complet" required>
+        </div>
+        <div class="form-group">
+            <input type="email" id="registerEmail" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+            <input type="password" id="registerPassword" placeholder="Mot de passe (min. 6 caractères)" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Créer mon compte</button>
+    </form>
+
+    <div class="auth-links">
+        <span>Vous avez déjà un compte ?</span>
+        <a href="login.html">Se connecter</a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
